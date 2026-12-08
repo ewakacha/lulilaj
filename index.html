@@ -1,0 +1,201 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dla Zosi i Nelusi</title>
+
+<style>
+
+body {
+    margin: 0;
+    background-color: #dfcfc9;
+    font-family: Georgia, serif;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='white' opacity='.65'%3E%3Ctext x='20' y='35' font-size='25'%3E❄%3C/text%3E%3Ctext x='110' y='90' font-size='17'%3E✧%3C/text%3E%3Ctext x='55' y='150' font-size='15'%3E❄%3C/text%3E%3Ccircle cx='145' cy='25' r='2'/%3E%3Ccircle cx='25' cy='100' r='2'/%3E%3Ccircle cx='150' cy='155' r='3'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+}
+
+#plansza {
+    position: relative;
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+    box-shadow: 0 5px 25px rgba(90,60,65,0.18);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#ilustracja {
+    display: block;
+    width: 100%;
+}
+
+.przycisk {
+    position: absolute;
+    background: transparent;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+.przycisk:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+#graj {
+    left: 29.5%;
+    top: 72%;
+    width: 40.5%;
+    height: 12.5%;
+}
+
+#pokazTekst {
+    left: 39%;
+    top: 86%;
+    width: 21%;
+    height: 8%;
+}
+
+#pauza {
+    position: absolute;
+    left: 30.5%;
+    top: 73.5%;
+    width: 6.7%;
+    height: 10%;
+    border-radius: 50%;
+    background: #75446f;
+    color: #fff0d6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 3vw, 40px);
+    pointer-events: none;
+}
+
+#tekst {
+    display: none;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px 15px;
+    background: #fff5e7;
+    color: #65464e;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="plansza">
+
+    <img id="ilustracja"
+         src="zosia_nela.png"
+         alt="Zimowa kołysanka dla Zosi i Nelusi">
+
+    <button id="graj" class="przycisk"
+            title="Posłuchaj kołysanki"
+            aria-label="Odtwórz lub zatrzymaj kołysankę">
+    </button>
+
+    <div id="pauza" style="display:none">Ⅱ</div>
+
+    <button id="pokazTekst" class="przycisk"
+            title="Pokaż lub ukryj tekst"
+            aria-label="Pokaż lub ukryj tekst piosenki">
+    </button>
+
+</div>
+
+<audio id="piosenka" src="kolysanka.mp3" preload="none"></audio>
+
+<div id="tekst">
+
+<h2>Luli-laj</h2>
+
+<p>
+Zasnął ogród zimowy<br>
+pod kożuszkiem śniegowym.<br>
+Zosia misia kołysze do snu.<br>
+Misio oczka przymyka,<br>
+tuli nosek do kocyka,<br>
+chyba mruczy, że dobrze mu tu.
+</p>
+
+<p><i>
+Tuli Zosia małe rączki Nelusi,<br>
+sen na paluszkach się skrada.<br>
+Noc maluje gwiazdeczki na podusi<br>
+i bajeczkę cicho opowiada.<br>
+Luli-laj, luli-laj, luli-laj.
+</i></p>
+
+<p>
+Tylko mróz nie próżnuje<br>
+i na szybach maluje<br>
+srebrne lasy, lodowe owieczki.<br>
+A dla Zosi i Neli<br>
+Kołysankę w tej bieli<br>
+nuci mama, całując córeczki.
+</p>
+
+<p><i>
+Tuli Zosia małe rączki Nelusi,<br>
+sen na paluszkach się skrada.<br>
+Noc maluje gwiazdeczki na podusi<br>
+i bajeczkę cicho opowiada.<br>
+Luli-laj, luli-laj, luli-laj.
+</i></p>
+
+</div>
+
+<script>
+
+var piosenka = document.getElementById("piosenka");
+var pauza = document.getElementById("pauza");
+var tekst = document.getElementById("tekst");
+
+document.getElementById("graj").onclick = function() {
+
+    if (piosenka.paused) {
+        piosenka.play();
+    } else {
+        piosenka.pause();
+    }
+
+};
+
+piosenka.onplay = function() {
+    pauza.style.display = "flex";
+};
+
+piosenka.onpause = piosenka.onended = function() {
+    pauza.style.display = "none";
+};
+
+document.getElementById("pokazTekst").onclick = function() {
+
+    if (tekst.style.display === "block") {
+        tekst.style.display = "none";
+    } else {
+        tekst.style.display = "block";
+        tekst.scrollIntoView({behavior: "smooth"});
+    }
+
+};
+
+</script>
+
+</body>
+</html>
